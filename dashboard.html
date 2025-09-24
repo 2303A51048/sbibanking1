@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBI Customer Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f0f4f8;
+      color: #004aad;
+    }
+
+    header {
+      background-color: #004aad;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .welcome {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    .account-summary {
+      background-color: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+
+    .account-summary h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #004aad;
+    }
+
+    .summary-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .summary-card {
+      flex: 1 1 220px;
+      background-color: #e6f0ff;
+      padding: 20px;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .summary-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #003080;
+    }
+
+    .summary-card p {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      color: #002060;
+    }
+
+    .actions {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1 1 150px;
+      background-color: #004aad;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .action-btn:hover {
+      background-color: #003080;
+    }
+
+    .transactions {
+      background-color: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .transactions h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #004aad;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table thead {
+      background-color: #004aad;
+      color: white;
+    }
+
+    table th, table td {
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    table tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    footer {
+      text-align: center;
+      margin: 50px 0 20px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .summary-grid {
+        flex-direction: column;
+      }
+      .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>State Bank of India</h1>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#">Accounts</a>
+      <a href="#">Fund Transfer</a>
+      <a href="#">Profile</a>
+      <a href="#">Logout</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="welcome">Welcome back, <strong>John Doe</strong>!</div>
+
+    <section class="account-summary">
+      <h2>Account Summary</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h3>Savings Account</h3>
+          <p>? 1,23,456.78</p>
+        </div>
+        <div class="summary-card">
+          <h3>Fixed Deposit</h3>
+          <p>? 5,00,000.00</p>
+        </div>
+        <div class="summary-card">
+          <h3>Credit Card Due</h3>
+          <p>? 12,345.67</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <a href="#" class="action-btn">Fund Transfer</a>
+      <a href="#" class="action-btn">View Statements</a>
+      <a href="#" class="action-btn">Pay Bills</a>
+      <a href="#" class="action-btn">Update Profile</a>
+    </section>
+
+    <section class="transactions">
+      <h2>Recent Transactions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Amount (?)</th>
+            <th>Balance (?)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2025-09-20</td>
+            <td>ATM Withdrawal</td>
+            <td>Debit</td>
+            <td>5,000.00</td>
+            <td>1,28,456.78</td>
+          </tr>
+          <tr>
+            <td>2025-09-18</td>
+            <td>Salary Credit</td>
+            <td>Credit</td>
+            <td>50,000.00</td>
+            <td>1,33,456.78</td>
+          </tr>
+          <tr>
+            <td>2025-09-15</td>
+            <td>Electricity Bill</td>
+            <td>Debit</td>
+            <td>2,500.00</td>
+            <td>83,456.78</td>
+          </tr>
+          <tr>
+            <td>2025-09-10</td>
+            <td>Online Shopping</td>
+            <td>Debit</td>
+            <td>3,000.00</td>
+            <td>85,956.78</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2025 State Bank of India. All rights reserved.
+  </footer>
+
+</body>
+</html>
